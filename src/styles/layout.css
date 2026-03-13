@@ -1,0 +1,127 @@
+/* =========================================
+   LAYOUT BASE
+========================================= */
+
+html, body {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+  flex: 1;
+  min-height: 100vh;
+  transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+/* Sidebar collapsed (95px) */
+.layout .main-content {
+  transform: translateX(95px);
+}
+
+/* Sidebar open (260px) */
+.layout.sidebar-open .main-content {
+  transform: translateX(260px);
+}
+
+/* =========================================
+   RTL SUPPORT
+========================================= */
+
+html[dir="rtl"] .layout .main-content {
+  transform: translateX(-95px);
+}
+
+html[dir="rtl"] .layout.sidebar-open .main-content {
+  transform: translateX(-260px);
+}
+
+/* =========================================
+   MOBILE & TABLET (max 768px)
+========================================= */
+
+@media (max-width: 768px) {
+
+  /* إخفاء الـ sidebar كاملاً */
+  .sidebar {
+    display: none !important;
+  }
+
+  /* إلغاء الـ transform على الـ main content */
+  .layout .main-content,
+  .layout.sidebar-open .main-content,
+  html[dir="rtl"] .layout .main-content,
+  html[dir="rtl"] .layout.sidebar-open .main-content {
+    transform: none !important;
+  }
+
+  .main-content {
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* =========================================
+   SCROLLBAR — WEBKIT (Chrome, Safari)
+========================================= */
+
+body::-webkit-scrollbar {
+  width: 8px;
+}
+
+body.dark::-webkit-scrollbar-track {
+  background: #0f172a;
+  border-radius: 50px;
+}
+
+body.dark::-webkit-scrollbar-thumb {
+  background: #1e90ff;
+  border-radius: 50px;
+}
+
+body.dark::-webkit-scrollbar-thumb:hover {
+  background: #3aa0ff;
+}
+
+body.light::-webkit-scrollbar-track {
+  background: #f2f2f2;
+  border-radius: 50px;
+}
+
+body.light::-webkit-scrollbar-thumb {
+  background: #4da6ff;
+  border-radius: 50px;
+}
+
+body.light::-webkit-scrollbar-thumb:hover {
+  background: #3399ff;
+}
+
+/* =========================================
+   SCROLLBAR — FIREFOX
+========================================= */
+
+body.dark  { scrollbar-width: thin; scrollbar-color: #1e90ff #0f172a; }
+body.light { scrollbar-width: thin; scrollbar-color: #4da6ff #f2f2f2; }
+/* FIX: منع أي عنصر يكسر الـ fixed positioning */
+@media (max-width: 768px) {
+.home-container,
+.layout,
+.main-content {
+  transform: none !important;
+  will-change: auto !important;
+}
+}
